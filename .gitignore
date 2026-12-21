@@ -1,0 +1,16 @@
+# Xcode build artifacts
+Builds/MacOSX/build/
+Builds/MacOSX/*.xcodeproj/xcuserdata/
+Builds/MacOSX/*.xcodeproj/project.xcworkspace/
+
+# macOS
+.DS_Store
+*.swp
+
+# Installed plugin (built from source)
+*.component
+*.vst3
+*.app
+
+# JUCE auto-generated (recreated by Projucer)
+JuceLibraryCode/

@@ -48,16 +48,8 @@ void UniAudioProcessor::sendDirectSysEx (uint8_t paramId, int value)
 
 juce::MidiMessage UniAudioProcessor::makeSysEx (uint8_t paramId, int value) const
 {
-    const uint8_t data[] = {
-        0xF0,
-        0x41,
-        0x32,
-        static_cast<uint8_t> (midiChannel & 0x0F),
-        paramId,
-        static_cast<uint8_t> (value & 0x7F),
-        0xF7
-    };
-    return juce::MidiMessage (data, 7);
+    const auto bytes = makeJuno106SysEx (paramId, value, midiChannel);
+    return juce::MidiMessage (bytes.data(), 7);
 }
 
 void UniAudioProcessor::openMidiOutput (const juce::String& deviceIdentifier)

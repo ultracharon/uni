@@ -41,6 +41,20 @@ static constexpr std::array<Juno106Param, 18> JUNO106_PARAMS = {{
 static constexpr int JUNO106_PARAM_COUNT = 18;
 static constexpr int JUNO106_CONTINUOUS_COUNT = 16; // params 0-15 are fader values
 
+// Free function so it can be tested without JUCE
+inline std::array<uint8_t, 7> makeJuno106SysEx (uint8_t paramId, int value, int midiChannel)
+{
+    return {{
+        0xF0,
+        0x41,
+        0x32,
+        static_cast<uint8_t> (midiChannel & 0x0F),
+        paramId,
+        static_cast<uint8_t> (value & 0x7F),
+        0xF7
+    }};
+}
+
 // Switches 1 (0x10) — verify against service manual with physical unit:
 //   bits [1:0]  DCO Range    (0=32', 1=16', 2=8', 3=4')
 //   bit  [2]    DCO Saw      (0=off, 1=on)

@@ -2,11 +2,26 @@
 #include <cstdint>
 #include <array>
 
-// Roland Juno-106 Individual Parameter change SysEx:
-//   F0 41 32 [ch] [id] [value] F7
-//   ch    = MIDI channel - 1  (0x00-0x0F)
-//   id    = parameter number below
-//   value = 0-127 for continuous, bitmask for switch params
+// Roland Juno-106 SysEx message formats (getSysExData() returns bytes after F0, excluding F7):
+//
+// IPR — Individual Parameter:   F0 41 32 [ch] [id] [val] F7              (sz=5)
+//   ch  = MIDI channel - 1 (0x00–0x0F)
+//   id  = parameter id (see table below)
+//   val = 0–127 for continuous; bitmask for switch params (see bit layout below)
+//
+// APR — All Parameters:         F0 41 30 [ch] [pp] p0…p15 [sw1] [sw2] F7 (sz=22)
+//   ch  = MIDI channel - 1
+//   pp  = patch number (0–127)
+//   p0…p15 = continuous params (ids 0x00–0x0F), one byte each
+//   sw1 = switches 1 bitmask (id 0x10); sw2 = switches 2 bitmask (id 0x11)
+//   Sent by hardware on patch recall and in response to a received Program Change.
+//
+// Manual mode:                  F0 41 31 [ch] [pp] p0…p15 [sw1] [sw2] F7 (sz=22)
+//   Same layout as APR. Sent when the MANUAL button is pressed.
+//   pp = last recalled patch; params = live front-panel values.
+//
+// Short patch-change:           F0 41 30 [ch] [pp] F7                     (sz=4)
+//   Sent on patch recall; no parameter data included.
 
 struct Juno106Param
 {

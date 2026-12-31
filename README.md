@@ -9,13 +9,15 @@ Sends individual parameter SysEx directly to the hardware. All parameters update
 ## Current State
 
 - 16 continuous parameter sliders (LFO, DCO, VCF, VCA, ENV)
+- Switch panel: DCO range (16'/8'/4'/32'), Pulse, Saw, Chorus I/II, PWM source, VCF polarity, VCA mode, HPF
+- Three-part patch selector (Group A/B · Bank 1–8 · Patch 1–8), shows `--` in manual mode
+- Hardware sync: plugin updates sliders/switches when you change patches or press MANUAL on the hardware
 - MIDI output port selector and channel selector
-- State persists across Logic sessions and presets
-- TEST button for verifying SysEx connectivity
+- State persists across Logic sessions and plugin presets
+- Patch librarian: Load and Save individual patches as `.syx` files
+- Dump All: cycles through all 128 patches and saves them as `000.syx`–`127.syx`
 
 **Not yet implemented:**
-- Switch parameters (DCO waveforms/range, HPF, Chorus, VCA mode, VCF polarity)
-- Patch librarian (dump/load/store patches)
 - Virtual modulation matrix (virtual LFOs/envelopes modulating hardware params)
 
 ---
@@ -97,7 +99,7 @@ F0 41 32 [ch] [param] [value] F7
 | 10 | Switches 1 | bitmask — DCO waveforms, range, PWM source |
 | 11 | Switches 2 | bitmask — Chorus, HPF, VCA mode, VCF polarity |
 
-Switch bit layouts are documented in `Source/Juno106Params.h` and require verification against the service manual.
+Switch bit layouts are documented and confirmed in `Source/Juno106Params.h`.
 
 ---
 
@@ -117,9 +119,9 @@ Add new tests to `Tests/SysExTest.cpp` as new logic is introduced (especially th
 
 ## Roadmap
 
-- [ ] Switch parameter UI (buttons for DCO waveforms, chorus, HPF, etc.)
-- [ ] Patch dump/load (SysEx bulk dump from hardware)
-- [ ] Patch librarian (local patch storage, naming, browsing)
+- [x] Switch parameter UI (buttons for DCO waveforms, chorus, HPF, etc.)
+- [x] Patch dump/load (SysEx bulk dump from hardware)
+- [x] Patch librarian (local patch storage, naming, browsing)
 - [ ] Virtual modulation matrix (internal LFO/envelope sources → hardware params)
   - Virtual LFO with multiple waveforms (sine, square, S&H, random)
   - LFO-to-LFO modulation (LFO1 rate modulated by LFO2)
